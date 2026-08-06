@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Property {
+  id        Int      @id @default(autoincrement())
+  name      String
+  address   String
+  createdAt DateTime @default(now())
+
+  rooms Room[]
+}
+
+model Room {
+  id         Int      @id @default(autoincrement())
+  roomNumber String
+  floor      String
+  beds       Int
+  occupied   Int
+  rent       Int
+  status     String
+
+  propertyId Int?
+  property   Property? @relation(fields: [propertyId], references: [id])
+
+  createdAt DateTime @default(now())
+}
